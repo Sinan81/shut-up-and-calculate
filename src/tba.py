@@ -304,7 +304,7 @@ class System:
 
 
     def plot_bands_along_sym_cuts(self, withdos=False, withhos=False, isSaveFig=False, plot_Emin=-5, plot_Emax=5, num=50):
-
+        # TODO factor out 3D cut plot to it's own class
         veband = np.vectorize(self.Eband)  # vectorize
 
         ncuts = len(self.crystal.sym_cuts)
