@@ -21,6 +21,21 @@ class Green():
         return np.linalg.inv( (omg + 1j*self.gamma)*Imat - Hmat )
 
 
+    def plot_vs_omega(self, kxy,wmin=-5,wmax=5,num=1000):
+        kx,ky = kxy
+        vgreen = np.vectorize(self.green)
+        lomg = np.linspace(wmin,wmax,num=num)
+        res  = vgreen(lomg,kx,ky)
+        plt.plot(lomg, res.real, label="Real part")
+        plt.plot(lomg, res.imag, label="Imag part")
+        plt.tick_params(labelleft=False)
+        plt.title(f"Green function")
+        plt.xlabel("Frequency")
+        plt.ylabel("Intensity")
+        plt.legend()
+        plt.show()
+
+
     def spectra(self, omg, kx, ky, iorb=None):
         Gmat = self.green(omg, kx, ky)
         if iorb is None and hasattr(self.system, 'particle_sector'): #is not None:
