@@ -14,7 +14,10 @@ class Green():
 
     def green(self, omg, kx, ky):
         Imat = np.eye(self.system.rank)
-        Hmat = self.system.Ematrix(kx,ky)
+        if self.system.rank > 1:
+            Hmat = self.system.Ematrix(kx,ky)
+        else:
+            Hmat = self.system.Eband(kx,ky)
         return np.linalg.inv( (omg + 1j*self.gamma)*Imat - Hmat )
 
 
