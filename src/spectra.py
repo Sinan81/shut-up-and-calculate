@@ -71,7 +71,7 @@ class Spectra:
                 plt.savefig(self.__name__ + '_histogram_of_states.png')
             plt.show()
 
-
+    # TODO deprecate after switch to green.spectra
     def spectra_k_w(self, Ek_vals, Ek_vecs_matrix, delta_vals):
         # loop over each eigen val and vec
         dos_k = 0
@@ -86,6 +86,7 @@ class Spectra:
         return dos_k, ados_orb_k
 
 
+    # TODO deprecate after switch to green.spectra
     def spectra_w_ik(self, omg, ik):
         #for ik in range(Nk):
         Evals_k = self.Eall[:,ik]
@@ -96,6 +97,7 @@ class Spectra:
         return (dos_k, ados_orb_k)
 
 
+    # TODO replace with green.spectra
     def spectra_w(self, omg):
         """ k-integrated spectra """
         dos = 0
@@ -108,7 +110,7 @@ class Spectra:
         ados_orb = sum(ados_orb_k_list)/Nk/np.pi
         return (ados, ados_orb)
 
-
+    # TODO replace with green.spectra
     def spectra_w_vs_k(self, omg):
         """ k-resolved spectra """
         dos = 0
