@@ -53,6 +53,7 @@ Models:
 - Hexa Single Band
 
 # To-Do
+- a simple performance benchmark setup along with a table of results for various python builds & cpus.
 - Adaptive susceptibility plots using python adaptive or scikit-optimize
 - improve pytests, increase coverage
 - Documentation: migrate to Sphix Docs or github wiki
