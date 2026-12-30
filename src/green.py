@@ -11,7 +11,8 @@ class Green():
         self.system = system # a TBA system as defined in tba.py
         self.gamma = gamma if gamma else 0.02
 
-
+    # TODO define a wrapper green func that automatically handles non-scalar inputs
+    # call it vgreen or else call the core func green_scalar etc
     def green(self, omg, kx, ky):
         Imat = np.eye(self.system.rank)
         if self.system.rank > 1:
