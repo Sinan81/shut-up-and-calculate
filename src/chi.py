@@ -781,7 +781,6 @@ class GeneralizedRPA(Chi):
                 chi_mesh[ix][iy] =  bare + chi_delta
                 gamma_mesh[ix][iy] = chi_delta/(bare**2) # effective interaction?
 
-
         self.grpa_delta = (chi_delta_mesh, X, Y)
         self.grpa_gamma_mesh = (gamma_mesh, X, Y)
         self.grpa_gamma_tilde_mesh = (gamma_tilde_mesh, X, Y)
@@ -845,7 +844,6 @@ class GeneralizedRPA(Chi):
             chi_delta_vec[iq] = chi_delta
             chi_vec[iq] =  bare + chi_delta
             gamma_vec[iq] = chi_delta/(bare**2) # effective interaction?
-
 
         #self.cuts_grpa_delta = (chi_delta_vec, lxy)
         #self.cuts_grpa_gamma = (gamma_vec, lxy)
