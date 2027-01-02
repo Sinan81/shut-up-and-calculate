@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-
+# spectra calculations
 
 # builtin modules
 import time

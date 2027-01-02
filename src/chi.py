@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 # Tight binding approximation of solid state systems
 
 # builtin modules

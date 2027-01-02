@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 from numpy import pi, sqrt
 import numpy as np
 from util import rotate_meshgrid
