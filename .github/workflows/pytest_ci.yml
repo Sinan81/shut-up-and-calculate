@@ -1,3 +1,22 @@
+name: Pytest CI Python@3.13
+
+on: [push]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 5
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Conda
+      uses: conda-incubator/setup-miniconda@v4.1.0
+      with:
+        miniconda-version: latest
+        activate-environment: fermipy
+        environment-file: python_env_files/conda_environment.yml
+        auto-activate: false
     - name: Test with coverage
       shell: bash -el {0}
       env:
@@ -6,7 +25,6 @@
         python -m pip install pytest-cov
         cd src
         pytest --cov=chi --cov=crystals --cov=ebands --cov=green --cov=spectra --cov=tba --cov=util --cov-report=xml:../coverage.xml
-
     - name: Upload coverage
       uses: codecov/codecov-action@v5
       with:
