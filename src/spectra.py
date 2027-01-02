@@ -11,9 +11,10 @@ import pdb
 
 from ebands import *
 from green import *
+from pathos.multiprocessing import ProcessingPool as PPool
+from functools import partial
 ncpus = len(os.sched_getaffinity(0))
 npool = ncpus if ncpus else 2
-
 
 class Spectra:
     """
@@ -70,56 +71,6 @@ class Spectra:
             if isSaveFig:
                 plt.savefig(self.__name__ + '_histogram_of_states.png')
             plt.show()
-
-    # TODO deprecate after switch to green.spectra
-    def spectra_k_w(self, Ek_vals, Ek_vecs_matrix, delta_vals):
-        # loop over each eigen val and vec
-        dos_k = 0
-        ados_orb_k = np.zeros(self.system.rank)
-        for il in range(self.system.rank):
-            Ek = Ek_vals[il]
-            Evec = Ek_vecs_matrix[:,il]
-            # loop over each orbital
-            for iorb in range(self.system.rank):
-                ados_orb_k[iorb] = ados_orb_k[iorb] + np.linalg.norm(Evec[iorb])*delta_vals[il]
-        dos_k = np.sum(delta_vals)
-        return dos_k, ados_orb_k
-
-
-    # TODO deprecate after switch to green.spectra
-    def spectra_w_ik(self, omg, ik):
-        #for ik in range(Nk):
-        Evals_k = self.Eall[:,ik]
-        Evecmat_k = self.Evecs[:,ik].reshape(self.system.rank,self.system.rank)
-        delta = lambda Ek: self.delta(Ek, omg)
-        delta_vals = list(map(delta, Evals_k))
-        dos_k, ados_orb_k = self.spectra_k_w(Evals_k, Evecmat_k, delta_vals)
-        return (dos_k, ados_orb_k)
-
-
-    # TODO replace with green.spectra
-    def spectra_w(self, omg):
-        """ k-integrated spectra """
-        dos = 0
-        lspectra = lambda ik: self.spectra_w_ik(omg, ik)
-        Nk = int(self.Eall.size/self.system.rank)
-        Nk_list = list(range(Nk))
-        spectra_vals = list(map(lspectra, Nk_list))
-        dos_k_list, ados_orb_k_list = zip(*spectra_vals)
-        ados = sum(dos_k_list)/Nk/np.pi
-        ados_orb = sum(ados_orb_k_list)/Nk/np.pi
-        return (ados, ados_orb)
-
-    # TODO replace with green.spectra
-    def spectra_w_vs_k(self, omg):
-        """ k-resolved spectra """
-        dos = 0
-        lspectra = lambda ik: self.spectra_w_ik(omg, ik)
-        Nk = int(self.Eall.size/self.system.rank)
-        Nk_list = list(range(Nk))
-        spectra_vals = list(map(lspectra, Nk_list))
-        dos_k_list, ados_orb_k_list = zip(*spectra_vals)
-        return (np.array(dos_k_list), np.array(ados_orb_k_list) )
 
 
     def spectral_weight_v2(self, omg, kx, ky, iorb=None):
@@ -195,25 +146,35 @@ class Spectra:
             return Z
 
 
-    def get_spectra_vs_omg(self, plot_Emin, plot_Emax):
+    def sw_vec_kxy(self, omg, X, Y, iorb):
+        # TODO also return orbital resolved dos
+        vfunc = np.vectorize(
+            lambda kx, ky: self.green.spectra(omg, kx, ky, iorb),
+            otypes=[np.complex128],
+        )
+        return vfunc(X, Y).sum()/X.size
+
+
+    def get_spectra_vs_omg_v2(self, plot_Emin, plot_Emax):
         print("plot_Emin is:", plot_Emin)
         print("plot_Emax is:", plot_Emax)
 
         print("timing orb weight calculation")
         tic = time.perf_counter()
-        # TODO get rid of naive for loops
-        # make it faster
         Nw = int((plot_Emax-plot_Emin)/self.gamma)
         iw = 0
         aomg = np.linspace(plot_Emin,plot_Emax,Nw) # freq array
-        lspectra = lambda omg: self.spectra_w(omg)
-        #spectra_vals = list(map(lspectra, aomg))
+        cell = self.system.crystal
+        X,Y = cell.get_kpoints(Nk=100)
+        iorb=None # get total DoS
+        lspectra = lambda omg: self.sw_vec_kxy(omg, X, Y, iorb)
         with PPool(npool) as p:
-            spectra_vals = p.map(self.spectra_w, aomg)
-        ados, ados_orb = zip(*spectra_vals)
+            spectra_vals = p.map(lspectra, aomg)
+        # TODO also calculated orbital resolved dos
+        ados = np.asarray(spectra_vals)
         toc = time.perf_counter()
         print(f"run time: {toc - tic:.1f} seconds")
-        return aomg, ados, ados_orb
+        return aomg, ados
 
 
     def delta(self, Ek, omg):
@@ -267,7 +228,7 @@ class Spectra:
         if fast==True:
             aomg, ados = self.get_spectra_vs_omg_via_binning(plot_Emin=plot_Emin, plot_Emax=plot_Emax, iband=iband)
         else:
-            aomg, ados, ados_orb = self.get_spectra_vs_omg(plot_Emin, plot_Emax)
+            aomg, ados = self.get_spectra_vs_omg_v2(plot_Emin, plot_Emax)
 
         if ax: # plotting alongside 3d cuts
             ax.axhline(self.eFermi, color='k', ls='--')
