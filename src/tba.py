@@ -2,28 +2,20 @@
 
 # builtin modules
 import os
-import pickle
-import time
 
 #import pysnooper
 import warnings
-from multiprocessing import Pool
 
 import matplotlib
 import matplotlib.pyplot as plt
-import numba
 import numpy as np
-import scipy.integrate as integrate
 from matplotlib import cm
 from matplotlib.ticker import FormatStrFormatter, LinearLocator
-from mpl_toolkits.mplot3d import Axes3D
 
 # extras
 # numba results in 30x speed up!!!
-from numba import float64, jit, njit
-from numpy import exp, pi, sqrt
-from pathos.multiprocessing import ProcessingPool as PPool
-from scipy.integrate import dblquad
+from numba import jit
+from numpy import cos, exp, pi, sin, sqrt
 
 warnings.filterwarnings('ignore')
 
@@ -376,9 +368,9 @@ class System:
         # set figure title
         ttxt=' '.join(self.__name__.split('_'))
         if hasattr(self,'isAFRBZ'):
-            tfill=' (filling='+"{:.2f}".format(self.filling)+"/{})".format(self.rank/2)
+            tfill=' (filling='+f"{self.filling:.2f}"+f"/{self.rank/2})"
         else:
-            tfill=' (filling='+"{:.2f}".format(self.filling)+"/{})".format(self.rank)
+            tfill=' (filling='+f"{self.filling:.2f}"+f"/{self.rank})"
             #tfill=' (filling='+"{:.2f}".format(self.filling)+')'
         ttxt=ttxt + tfill
         fig.text(0.5,0.9, ttxt, horizontalalignment='center')
@@ -686,7 +678,7 @@ class CuprateThreeBand(System):
                       [ 2.*tpd*np.sin(kx/2.), ex, -4.*tpp*np.sin(kx/2.)*np.sin(ky/2.)],
                       [ -2.*tpd*np.sin(ky/2.), -4.*tpp*np.sin(kx/2.)*np.sin(ky/2.), ey  ]
                     ])
-        return m;
+        return m
 
 
     def Eband(self, kx,ky,iband=1):
@@ -748,7 +740,7 @@ class CuprateFourBandLCO(System):
                       [ t31, t32,           t33,          np.conj(t43) ],
                       [ t41, t42,           t43,            t44        ]
                     ])
-        return m;
+        return m
 
     def Eband(self, kx,ky,iband=1):
         """

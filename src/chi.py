@@ -2,27 +2,19 @@
 
 # builtin modules
 import os
-import pdb
-import pickle
 import time
 
 #import pysnooper
 import warnings
-from multiprocessing import Pool
 
-import matplotlib
 import matplotlib.pyplot as plt
-import numba
 import numpy as np
-import scipy.integrate as integrate
 from matplotlib import cm
 from matplotlib.ticker import FormatStrFormatter, LinearLocator
-from mpl_toolkits.mplot3d import Axes3D
 
 # extras
 # numba results in 30x speed up!!!
-from numba import jit
-from numpy import exp, pi, sqrt
+from numpy import pi
 from pathos.multiprocessing import ProcessingPool as PPool
 from scipy.integrate import dblquad
 
@@ -328,7 +320,7 @@ class Chi:
             + ttxt
             + " model "
             + " (filling="
-            + "{:.2f}".format(self.system.filling)
+            + f"{self.system.filling:.2f}"
             + ")"
         )
         fig.text(0.5,0.9, ttxt, horizontalalignment='center')

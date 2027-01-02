@@ -1,19 +1,11 @@
 # Tight binding approximation of solid state systems
 
 # builtin modules
-import os
-import pickle
-import time
-import warnings
-from multiprocessing import Pool
 
-import numba
 import numpy as np
 
 # extras
 # numba results in 30x speed up!!!
-from numba import jit
-from numpy import cos, pi, sin, sqrt
 
 
 def make_Eall(xx,yy,func_em):
@@ -28,8 +20,8 @@ def make_Eall(xx,yy,func_em):
     i = 0
     points = list(zip(xx.ravel(), yy.ravel()))
     vl,vc = np.linalg.eig(func_em(0.,0.)) # get size
-    Eall  = np.zeros((vl.size, len(points)));
-    Evecs = np.zeros((vl.size**2, len(points)));
+    Eall  = np.zeros((vl.size, len(points)))
+    Evecs = np.zeros((vl.size**2, len(points)))
     for point in points:
         kx,ky = point
         vl,vc = np.linalg.eig(func_em(kx,ky))
@@ -51,10 +43,10 @@ def get_Evecs(xx,yy,func_em, flatten=True):
     points = list(zip(xx.ravel(), yy.ravel()))
     vl,vc = np.linalg.eig(func_em(0.,0.)) # get size
     #Eall_flat = np.zeros((vl.size, len(points)));
-    Evecs_flat = np.zeros((vl.size**2, len(points)));
+    Evecs_flat = np.zeros((vl.size**2, len(points)))
 
-    Eall = np.zeros((len(points),vl.size));
-    Evecs = np.zeros((len(points),*vc.shape));
+    Eall = np.zeros((len(points),vl.size))
+    Evecs = np.zeros((len(points),*vc.shape))
     for point in points:
         kx,ky = point
         vl,vc = np.linalg.eig(func_em(kx,ky))

@@ -1,9 +1,8 @@
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 
 
-class Green():
+class Green:
     """
     Green function
     """
@@ -30,7 +29,7 @@ class Green():
         plt.plot(lomg, res.real, label="Real part")
         plt.plot(lomg, res.imag, label="Imag part")
         plt.tick_params(labelleft=False)
-        plt.title(f"Green function")
+        plt.title("Green function")
         plt.xlabel("Frequency")
         plt.ylabel("Intensity")
         plt.legend()
@@ -130,9 +129,9 @@ class Green():
         # set figure title
         ttxt=' '.join(self.system.__name__.split('_'))
         if hasattr(self,'isAFRBZ'):
-            tfill=' (filling='+"{:.2f}".format(self.system.filling)+"/{})".format(self.system.rank/2)
+            tfill=' (filling='+f"{self.system.filling:.2f}"+f"/{self.system.rank/2})"
         else:
-            tfill=' (filling='+"{:.2f}".format(self.system.filling)+"/{})".format(self.system.rank)
+            tfill=' (filling='+f"{self.system.filling:.2f}"+f"/{self.system.rank})"
             #tfill=' (filling='+"{:.2f}".format(self.filling)+')'
         ttxt='static self Energy' #ttxt + tfill
         fig.text(0.5,0.9, ttxt, horizontalalignment='center')
