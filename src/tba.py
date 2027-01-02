@@ -193,7 +193,13 @@ class System:
         return cs
 
 
-    def plot_Fermi_surface_contour(self, isSaveFig=False, isExtendedZone=False, dk=0.1, isShow=True):
+    def plot_Fermi_surface_contour(
+        self,
+        isSaveFig=False,
+        isExtendedZone=False,
+        dk=0.1,
+        isShow=True
+        ):
 
         # plot all bands
         fig = plt.figure()
@@ -301,7 +307,15 @@ class System:
         return fig
 
 
-    def plot_bands_along_sym_cuts(self, withdos=False, withhos=False, isSaveFig=False, plot_Emin=-5, plot_Emax=5, num=50):
+    def plot_bands_along_sym_cuts(
+        self,
+        withdos=False,
+        withhos=False,
+        isSaveFig=False,
+        plot_Emin=-5,
+        plot_Emax=5,
+        num=50
+        ):
         # TODO factor out 3D cut plot to it's own class
         veband = np.vectorize(self.Eband)  # vectorize
 
@@ -841,7 +855,8 @@ class TetraSingleBandSC(System):
 
     def get_density(self, E0,Eall,Nvol,Evecs=None):
         density_by_orb = self.filling_multiband(E0=E0,Eall=Eall,Nvol=Nvol, Evecs=Evecs)
-        # only return particle density (i.e. first orbital) as opposed to contrubitions from hole density
+        # only return particle density (i.e. first orbital) as opposed to
+        # contrubitions from hole density
         return density_by_orb[0]
 
 
@@ -975,7 +990,8 @@ class TetraSingleBandDDWSC(System):
 
     def get_density(self, E0,Eall,Nvol,Evecs=None):
         density_by_orb = self.filling_multiband(E0=E0,Eall=Eall,Nvol=Nvol, Evecs=Evecs)
-        # only return particle density (i.e. first orbital) as opposed to contrubitions from hole density
+        # only return particle density (i.e. first orbital) as opposed to
+        # contrubitions from hole density
         return density_by_orb[0]
 
 
@@ -1039,7 +1055,8 @@ class TetraSingleBandDDWSC_rbz(System):
             -2*t3*(cos(2*kx)*cos(ky) + cos(kx)*cos(2*ky))
 
 
-        # basis: c_k_spin_up^dagger, c_k+Q_spin_up^dagger, c_{-k}_spin_down, c_{-k-Q}_spin_down
+        # basis:
+        # c_k_spin_up^dagger, c_k+Q_spin_up^dagger, c_{-k}_spin_down, c_{-k-Q}_spin_down
         Mddw_up = np.array([
                 [ Ek - self.mu, ic*Wk ],
                 [ -ic*Wk,       EkQ - self.mu ]
@@ -1072,7 +1089,8 @@ class TetraSingleBandDDWSC_rbz(System):
 
     def get_density(self, E0,Eall,Nvol,Evecs=None):
         density_by_orb = self.filling_multiband(E0=E0,Eall=Eall,Nvol=Nvol, Evecs=Evecs)
-        # only return particle density (i.e. first two orbitals) as opposed to contrubitions from hole density
+        # only return particle density (i.e. first two orbitals) as opposed to
+        # contrubitions from hole density
         return density_by_orb[0] + density_by_orb[1]
 
 

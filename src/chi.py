@@ -161,7 +161,8 @@ class Chi:
         if abs(Ek - Ekq) < Ecutoff:
             return -self.system.fermiPrime(Ek - eFermi)
         else:
-            return -(self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)) / (Ek - Ekq)
+            dfd = self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)
+            return -dfd/(Ek - Ekq)
 
 
     def integ_dyn(self, kx, ky, qx, qy, omg):
@@ -172,8 +173,10 @@ class Chi:
         eFermi = self.system.eFermi
         Ek = self.system.Eband(kx, ky)
         Ekq = self.system.Eband(kx + qx, ky + qy)
-        gamma = 0.05 # lorentzian broadenning should be at least a few times biggen that omega resolution
-        return -(self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)) / (omg + Ek - Ekq +ic*gamma )
+        # lorentzian broadenning should be at least a few times biggen that omega resolution
+        gamma = 0.05
+        dfd = self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)
+        return -dfd/(omg + Ek - Ekq +ic*gamma)
 
 
     def real_integ_dyn(self, kx, ky, qx, qy, omg):
@@ -233,7 +236,16 @@ class Chi:
         return self.calc_cuts_bare(*args, **kwargs)
 
 
-    def plot_along_sym_cuts(self, num=3, isSaveFig=False, bare=True, rpa=False, grpa=False, ymin=0, ymax=None):
+    def plot_along_sym_cuts(
+        self,
+        num=3,
+        isSaveFig=False,
+        bare=True,
+        rpa=False,
+        grpa=False,
+        ymin=0,
+        ymax=None
+        ):
         """
         num: number of points per cut (default 3)
         """
@@ -310,7 +322,14 @@ class Chi:
         plt.subplots_adjust(wspace=0)
         # set figure title
         ttxt=' '.join(self.system.__name__.split('_'))
-        ttxt='Static charge susceptibility of '+ttxt+' model '+' (filling='+"{:.2f}".format(self.system.filling)+')'
+        ttxt = (
+            "Static charge susceptibility of "
+            + ttxt
+            + " model "
+            + " (filling="
+            + "{:.2f}".format(self.system.filling)
+            + ")"
+        )
         fig.text(0.5,0.9, ttxt, horizontalalignment='center')
         if isSaveFig:
             plt.savefig(self.system.__name__ + '_chi_cuts.png')
@@ -611,7 +630,8 @@ class GeneralizedRPA(Chi):
         if abs(Ek - Ekq) < Ecutoff:
             return -1*cfact*self.system.fermiPrime(Ek - eFermi)
         else:
-            return -1*cfact*(self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)) / (Ek - Ekq)
+            dfd = self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)
+            return -1*cfact*dfd/(Ek - Ekq)
 
 
     def gbasis_bare(self, _xy):
@@ -1081,7 +1101,8 @@ class ChiCurrent(Chi):
         if abs(Ek - Ekq) < Ecutoff:
             return -1*cfact*self.system.fermiPrime(Ek - eFermi)
         else:
-            return -1*cfact*(self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)) / (Ek - Ekq)
+            dfd = self.system.fermiDist(Ek - eFermi) - self.system.fermiDist(Ekq - eFermi)
+            return -1*cfact*dfd/(Ek - Ekq)
 
 
     def curr_sus_bare(self, _xy):
