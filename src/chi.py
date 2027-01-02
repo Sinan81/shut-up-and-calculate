@@ -363,7 +363,7 @@ class Chi:
             print("Exiting ...")
             return
 
-        if self.bare != None and recalc == False:
+        if self.bare is not None and recalc == False:
             print("system.chi is already defined. No need to calculate")
             print("force a recalculation with 'recalc=True'")
             return
@@ -500,7 +500,7 @@ class RPA(Chi):
             procedural version is 7x faster
             shiftPlot: set to 'pi' to create a plot around (pi,pi) as opposed to (0.,0.)
         """
-        if self.rpa != None and recalc == False:
+        if self.rpa is not None and recalc == False:
             print("system.chi.rpa is already defined. No need to calculate")
             print("force a recalculation with 'recalc=True'")
             return
@@ -519,7 +519,7 @@ class RPA(Chi):
         get critical value for a system parameter
         indicating a phase boundary.
         """
-        if param == None:
+        if param is None:
             print("Enter a system parameter, for example: 'param=x.model.U'")
 
         model = self.system.model
@@ -932,7 +932,7 @@ class GeneralizedRPA(Chi):
             print("Exiting ...")
             return
 
-        if self.bare != None and recalc == False:
+        if self.bare is not None and recalc == False:
             print("system.chi is already defined. No need to calculate")
             print("force a recalculation with 'recalc=True'")
             return

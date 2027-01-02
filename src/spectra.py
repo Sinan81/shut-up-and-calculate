@@ -50,7 +50,7 @@ class Spectra:
 
         Eall, _ = self.get_Eigs(Nk=Nk)
 
-        if iband != None:
+        if iband is not None:
             eflat = Eall[iband].flatten() # plt.hist needs a flat array it seems
         else:
             eflat = Eall.flatten() # plt.hist needs a flat array it seems
@@ -182,7 +182,7 @@ class Spectra:
 
 
     def get_spectra_vs_omg_via_binning(self, plot_Emin, plot_Emax, iband):
-        if iband != None:
+        if iband is not None:
             eflat = self.Eall[iband].flatten() # plt.hist needs a flat array it seems
         else:
             eflat = self.Eall.flatten() # plt.hist needs a flat array it seems
