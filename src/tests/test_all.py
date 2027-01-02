@@ -1,6 +1,8 @@
-from tba import *
-import pytest
 import pdb
+
+import pytest
+
+from tba import *
 
 # tests for single band tetra
 

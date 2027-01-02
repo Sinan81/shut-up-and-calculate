@@ -1,6 +1,8 @@
-from numpy import pi, sqrt
 import numpy as np
+from numpy import pi, sqrt
+
 from util import rotate_meshgrid
+
 
 class Hexa:
     """

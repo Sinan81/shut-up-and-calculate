@@ -1,17 +1,19 @@
 # spectra calculations
 
 # builtin modules
-import time
 import os
-import pickle
-import warnings
-import matplotlib.pyplot as plt
 import pdb
+import pickle
+import time
+import warnings
+from functools import partial
+
+import matplotlib.pyplot as plt
+from pathos.multiprocessing import ProcessingPool as PPool
 
 from ebands import *
 from green import *
-from pathos.multiprocessing import ProcessingPool as PPool
-from functools import partial
+
 ncpus = len(os.sched_getaffinity(0))
 npool = ncpus if ncpus else 2
 

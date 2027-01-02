@@ -1,30 +1,31 @@
 # Tight binding approximation of solid state systems
 
 # builtin modules
-import time
-from multiprocessing import Pool
 import os
-import pickle
-import warnings
 import pdb
+import pickle
+import time
+
+#import pysnooper
+import warnings
+from multiprocessing import Pool
+
+import matplotlib
+import matplotlib.pyplot as plt
+import numba
+import numpy as np
+import scipy.integrate as integrate
+from matplotlib import cm
+from matplotlib.ticker import FormatStrFormatter, LinearLocator
+from mpl_toolkits.mplot3d import Axes3D
 
 # extras
 # numba results in 30x speed up!!!
 from numba import jit
-import numba
-from numpy import pi, sqrt, exp
-import numpy as np
-import scipy.integrate as integrate
-from scipy.integrate import dblquad
-import matplotlib
-import matplotlib.pyplot as plt
-from matplotlib import cm
-from matplotlib.ticker import LinearLocator, FormatStrFormatter
-from mpl_toolkits.mplot3d import Axes3D
+from numpy import exp, pi, sqrt
 from pathos.multiprocessing import ProcessingPool as PPool
-#import pysnooper
+from scipy.integrate import dblquad
 
-import warnings
 warnings.filterwarnings('ignore')
 
 #from models import *

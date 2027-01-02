@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def demo_sus_arcs(system):
     """
     inputs:

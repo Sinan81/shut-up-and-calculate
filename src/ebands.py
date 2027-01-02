@@ -1,18 +1,19 @@
 # Tight binding approximation of solid state systems
 
 # builtin modules
-import time
-from multiprocessing import Pool
 import os
 import pickle
+import time
 import warnings
+from multiprocessing import Pool
+
+import numba
+import numpy as np
 
 # extras
 # numba results in 30x speed up!!!
 from numba import jit
-import numba
-from numpy import pi, sqrt, cos, sin
-import numpy as np
+from numpy import cos, pi, sin, sqrt
 
 
 def make_Eall(xx,yy,func_em):
