@@ -5,10 +5,12 @@ import os
 import time
 
 import matplotlib.pyplot as plt
+from numpy import pi
 from pathos.multiprocessing import ProcessingPool as PPool
 
 from ebands import *
 from green import *
+
 
 ncpus = len(os.sched_getaffinity(0))
 npool = ncpus if ncpus else 2

@@ -3,6 +3,8 @@ import numpy as np
 import pytest
 
 from tba import *
+import numpy as np
+from numpy import pi
 
 # tests for single band tetra
 
