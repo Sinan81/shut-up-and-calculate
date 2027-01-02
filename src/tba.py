@@ -227,7 +227,6 @@ class System:
         if hasattr(self,'isAFRBZ'):
             self.crystal.overlay_RBZ(plt)
 
-
         if isSaveFig:
             plt.savefig(self.__name__ + "_fermi_surface.png")
         if isShow:
@@ -245,7 +244,6 @@ class System:
         X = np.arange(kmin, kmax, 0.1)
         Y = np.arange(kmin, kmax, 0.1)
         xx, yy = np.meshgrid(X, Y)
-
 
         veband = np.vectorize(self.Eband)  # vectorize
         if self.rank == 1: # single band
@@ -378,7 +376,6 @@ class System:
             plt.savefig(self.__name__ + '_energy_band_cuts.png')
         plt.show()
         return fig
-
 
 
     #@jit()
@@ -586,7 +583,6 @@ class CuprateSingleBand(System):
         mq = (-q[0],-q[1])      # -q
         return exp(1j*kpq[1]) # h4b(kpq,mq)
 
-
     # current operator goes like J ~ c1*c2 - c2*c1, hence the pairs of h factors.
     #hlist = [ (h1a, h1b), (h2a,h2b), (h3a,h3b), (h4a,h4b) ]
     def get_hlist(self):
@@ -594,7 +590,6 @@ class CuprateSingleBand(System):
 
     def get_hlist_right(self):
         return [ (self.h1a_right, self.h1b_right), (self.h2a_right, self.h2b_right) ]
-
 
     # gbasis to be used in extended/generalized RPA calc
     @staticmethod
@@ -948,7 +943,6 @@ class TetraSingleBandDDWSC(System):
             -2*t2*(cos(2*kx)+cos(2*ky)) \
             -2*t3*(cos(2*kx)*cos(ky) + cos(kx)*cos(2*ky))
 
-
         # basis: c_k_spin_up^dagger, c_k+Q_spin_up^dagger, c_{-k}_spin_down, c_{-k-Q}_spin_down
         Mddw_up = np.array([
                 [ Ek - self.mu, ic*Wk ],
@@ -1045,7 +1039,6 @@ class TetraSingleBandDDWSC_rbz(System):
             -4*t1*cos(kx)*cos(ky) \
             -2*t2*(cos(2*kx)+cos(2*ky)) \
             -2*t3*(cos(2*kx)*cos(ky) + cos(kx)*cos(2*ky))
-
 
         # basis:
         # c_k_spin_up^dagger, c_k+Q_spin_up^dagger, c_{-k}_spin_down, c_{-k-Q}_spin_down
