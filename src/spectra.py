@@ -155,7 +155,8 @@ class Spectra:
         return vfunc(X, Y).sum()/X.size
 
 
-    def get_spectra_vs_omg_v2(self, plot_Emin, plot_Emax):
+    def get_spectra_vs_omg_v2(self, plot_Emin, plot_Emax,iorb=None):
+        # returns total DOS if iorb=None
         print("plot_Emin is:", plot_Emin)
         print("plot_Emax is:", plot_Emax)
 
@@ -166,7 +167,6 @@ class Spectra:
         aomg = np.linspace(plot_Emin,plot_Emax,Nw) # freq array
         cell = self.system.crystal
         X,Y = cell.get_kpoints(Nk=100)
-        iorb=None # get total DoS
         lspectra = lambda omg: self.sw_vec_kxy(omg, X, Y, iorb)
         with PPool(npool) as p:
             spectra_vals = p.map(lspectra, aomg)
@@ -247,11 +247,9 @@ class Spectra:
             if orb_wgt:
                 #marker = itertools.cycle(('.','+', 'o', '*'))
                 for iorb in range(self.system.rank):
-                    if self.system.__name__ == 'cuprate_three_band' and iorb == 2:
-                        plt.plot(aomg,np.array(ados_orb)[:,iorb],marker='+',linestyle='')
-                        plt.legend(['Total','Cu-d', 'O-px', 'O-py'])
-                    else:
-                        plt.plot(aomg, np.array(ados_orb)[:,iorb])
+                    aomg, ados = self.get_spectra_vs_omg_v2(plot_Emin, plot_Emax,iorb=iorb)
+                    plt.plot(aomg,np.array(ados),marker='+',linestyle='')
+            plt.legend(['Total']+self.system.orbital_labels)
             plt.xlabel('Energy levels')
             plt.ylabel('Intensity')
             plt.title('Density of states')
